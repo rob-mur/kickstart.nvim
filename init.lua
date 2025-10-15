@@ -805,7 +805,8 @@ require('lazy').setup({
         -- You can use 'stop_after_first' to run the first available formatter from the list
         javascript = { 'prettier', 'prettierd', stop_after_first = true },
         typescriptreact = { 'prettier', 'prettierd', stop_after_first = true },
-        nix = { 'alejandra' },
+        nix = { 'nixpkgs_fmt', 'alejandra' },
+        dockerfile = { 'dockerfile-language-server' },
       },
     },
   },
@@ -1048,6 +1049,9 @@ require('lazy').setup({
     },
   },
 })
+
+vim.opt.foldmethod = 'indent'
+vim.opt.foldlevel = 99
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
